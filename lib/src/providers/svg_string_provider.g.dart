@@ -1,0 +1,112 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'svg_string_provider.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(SvgStringProvider)
+final svgStringProvider = SvgStringProviderFamily._();
+
+final class SvgStringProviderProvider
+    extends $AsyncNotifierProvider<SvgStringProvider, String?> {
+  SvgStringProviderProvider._({
+    required SvgStringProviderFamily super.from,
+    required ({String svgLink, Map<String, String>? headers}) super.argument,
+  }) : super(
+         retry: null,
+         name: r'svgStringProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$svgStringProviderHash();
+
+  @override
+  String toString() {
+    return r'svgStringProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  SvgStringProvider create() => SvgStringProvider();
+
+  @override
+  bool operator ==(Object other) {
+    return other is SvgStringProviderProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$svgStringProviderHash() => r'0ceb5759db79d7058b7faa83a8ad52b586333f88';
+
+final class SvgStringProviderFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          SvgStringProvider,
+          AsyncValue<String?>,
+          String?,
+          FutureOr<String?>,
+          ({String svgLink, Map<String, String>? headers})
+        > {
+  SvgStringProviderFamily._()
+    : super(
+        retry: null,
+        name: r'svgStringProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  SvgStringProviderProvider call({
+    required String svgLink,
+    Map<String, String>? headers,
+  }) => SvgStringProviderProvider._(
+    argument: (svgLink: svgLink, headers: headers),
+    from: this,
+  );
+
+  @override
+  String toString() => r'svgStringProvider';
+}
+
+abstract class _$SvgStringProvider extends $AsyncNotifier<String?> {
+  late final _$args =
+      ref.$arg as ({String svgLink, Map<String, String>? headers});
+  String get svgLink => _$args.svgLink;
+  Map<String, String>? get headers => _$args.headers;
+
+  FutureOr<String?> build({
+    required String svgLink,
+    Map<String, String>? headers,
+  });
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<String?>, String?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<String?>, String?>,
+              AsyncValue<String?>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(
+      ref,
+      () => build(svgLink: _$args.svgLink, headers: _$args.headers),
+    );
+  }
+}
