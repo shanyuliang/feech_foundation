@@ -23,6 +23,7 @@ class CachedNetworkSvgPicture extends SignalWidget {
   final bool excludeFromSemantics;
   final Clip clipBehavior;
   final Color? backgroundColor;
+  final SvgFileSignal svgFileSignal;
 
   CachedNetworkSvgPicture({
     super.key,
@@ -44,15 +45,16 @@ class CachedNetworkSvgPicture extends SignalWidget {
            colorFilter ??
            (backgroundColor != null
                ? ColorFilter.mode(backgroundColor, BlendMode.dstOver)
-               : null);
+               : null),
+       svgFileSignal = SvgFileSignal(
+         appCacheManager: AppCacheManager(httpClient: AppClient()),
+         svgLink: url,
+         headers: headers,
+       );
 
   @override
   Widget build(BuildContext context) {
-    final asyncUrlAndFile = SvgFileSignal(
-      appCacheManager: AppCacheManager(httpClient: AppClient()),
-      svgLink: url,
-      headers: headers,
-    ).value;
+    final asyncUrlAndFile = svgFileSignal.value;
     return asyncUrlAndFile.map(
       loading: () {
         return loadingBuilder?.call(context) ??
