@@ -1,14 +1,14 @@
 import 'dart:io';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:signals_flutter/signals_flutter.dart';
 
-import '../../providers/svg_file_provider.dart';
+import '../../signals/svg_file_signal.dart';
 import '../../support/app_cache_manager.dart';
 import '../../support/network/app_client.dart';
 
-class CachedNetworkSvgPicture extends ConsumerWidget {
+class CachedNetworkSvgPicture extends SignalWidget {
   final String url;
   final Map<String, String>? headers;
   final double? width;
@@ -47,15 +47,13 @@ class CachedNetworkSvgPicture extends ConsumerWidget {
                : null);
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final asyncUrlAndFile = ref.watch(
-      svgFileProvider(
-        appCacheManager: AppCacheManager(httpClient: AppClient()),
-        svgLink: url,
-        headers: headers,
-      ),
-    );
-    return asyncUrlAndFile.when(
+  Widget build(BuildContext context) {
+    final asyncUrlAndFile = SvgFileSignal(
+      appCacheManager: AppCacheManager(httpClient: AppClient()),
+      svgLink: url,
+      headers: headers,
+    ).value;
+    return asyncUrlAndFile.map(
       loading: () {
         return loadingBuilder?.call(context) ??
             _cachedSvgPictureDefaultPlaceholder(context);
